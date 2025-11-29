@@ -1,0 +1,1547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodie - Food Delivery App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #FF6B35;
+            --color-primary-dark: #E55A24;
+            --color-secondary: #004E89;
+            --color-accent: #F7B801;
+            --color-success: #2ECC71;
+            --color-white: #FFFFFF;
+            --color-bg-light: #F8F9FA;
+            --color-gray-100: #E8EAED;
+            --color-gray-300: #9BA0A3;
+            --color-gray-600: #5A6268;
+            --color-text-dark: #2C3E50;
+            --color-border: #DDDDDD;
+            
+            --font-primary: 'Poppins', sans-serif;
+            --font-secondary: 'Inter', sans-serif;
+            --font-size-xs: 12px;
+            --font-size-sm: 14px;
+            --font-size-base: 16px;
+            --font-size-lg: 18px;
+            --font-size-xl: 20px;
+            --font-size-2xl: 24px;
+            --font-size-3xl: 32px;
+            --font-size-4xl: 40px;
+            
+            --spacing-xs: 4px;
+            --spacing-sm: 8px;
+            --spacing-md: 12px;
+            --spacing-lg: 16px;
+            --spacing-xl: 24px;
+            --spacing-2xl: 32px;
+            --spacing-3xl: 48px;
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-full: 50%;
+            
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+            
+            --transition-fast: 0.2s ease;
+            --transition-normal: 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            color: var(--color-text-dark);
+            background-color: var(--color-white);
+            line-height: 1.6;
+        }
+
+        /* ============ HEADER & NAVIGATION ============ */
+        header {
+            background: var(--color-white);
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-lg) var(--spacing-xl);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            text-decoration: none;
+            color: var(--color-primary);
+            font-size: var(--font-size-2xl);
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-xl);
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--color-text-dark);
+            font-weight: 500;
+            transition: color var(--transition-fast);
+            font-size: var(--font-size-base);
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: var(--spacing-md);
+        }
+
+        .btn {
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: var(--radius-sm);
+            border: none;
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-primary);
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .btn-lg {
+            padding: var(--spacing-lg) var(--spacing-2xl);
+            font-size: var(--font-size-lg);
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7B801 100%);
+            color: white;
+            padding: var(--spacing-3xl) var(--spacing-xl);
+            text-align: center;
+            animation: slideIn 0.8s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: var(--spacing-3xl);
+        }
+
+        .hero-text h1 {
+            font-size: var(--font-size-4xl);
+            margin-bottom: var(--spacing-lg);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: var(--font-size-lg);
+            margin-bottom: var(--spacing-2xl);
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero-text {
+            text-align: left;
+        }
+
+        .hero-image {
+            width: 100%;
+            height: 420px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ============ SEARCH SECTION ============ */
+        .search-section {
+            max-width: 1200px;
+            margin: -40px auto var(--spacing-3xl);
+            padding: 0 var(--spacing-xl);
+            position: relative;
+            z-index: 10;
+        }
+
+        .search-box {
+            background: white;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            padding: var(--spacing-lg);
+            display: flex;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .search-input-group {
+            flex: 1;
+            min-width: 250px;
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-sm);
+            padding: var(--spacing-md) var(--spacing-lg);
+        }
+
+        .search-input-group input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-family: var(--font-primary);
+            font-size: var(--font-size-base);
+        }
+
+        .search-input-group input::placeholder {
+            color: var(--color-gray-300);
+        }
+
+        .search-btn {
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            padding: var(--spacing-md) var(--spacing-xl);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            transition: all var(--transition-normal);
+        }
+
+        .search-btn:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* ============ FEATURED SECTION ============ */
+        .featured-section {
+            padding: var(--spacing-3xl) var(--spacing-xl);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-lg);
+            color: var(--color-text-dark);
+        }
+
+        .section-subtitle {
+            color: var(--color-gray-600);
+            margin-bottom: var(--spacing-2xl);
+            font-size: var(--font-size-lg);
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-2xl);
+            margin-bottom: var(--spacing-3xl);
+        }
+
+        .food-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+            cursor: pointer;
+        }
+
+        .food-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .food-card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #FF6B35, #F7B801);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: white;
+            position: relative;
+        }
+        .food-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .food-badge {
+            position: absolute;
+            top: var(--spacing-md);
+            right: var(--spacing-md);
+            background: var(--color-accent);
+            color: var(--color-text-dark);
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: var(--font-size-xs);
+        }
+
+        .food-card-content {
+            padding: var(--spacing-lg);
+        }
+
+        .food-name {
+            font-size: var(--font-size-lg);
+            font-weight: 600;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-text-dark);
+        }
+
+        .food-description {
+            color: var(--color-gray-600);
+            font-size: var(--font-size-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .food-rating {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            margin-bottom: var(--spacing-md);
+            font-size: var(--font-size-sm);
+        }
+
+        .star {
+            color: var(--color-accent);
+        }
+
+        .food-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .food-price {
+            font-size: var(--font-size-xl);
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--color-primary-dark);
+            transform: scale(1.1);
+        }
+
+        /* ============ RESTAURANTS SECTION ============ */
+        .restaurants-section {
+            padding: var(--spacing-3xl) var(--spacing-xl);
+            background-color: var(--color-bg-light);
+        }
+
+        .restaurants-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-2xl);
+        }
+
+        .restaurant-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-normal);
+        }
+
+        .restaurant-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .restaurant-header {
+            height: 180px;
+            background: linear-gradient(135deg, #004E89, #1a7cba);
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            padding: var(--spacing-lg);
+            font-size: 16px;
+            color: white;
+            position: relative;
+        }
+
+        .restaurant-badge {
+            position: absolute;
+            top: var(--spacing-md);
+            left: var(--spacing-md);
+            background: var(--color-success);
+            color: white;
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: var(--font-size-xs);
+        }
+
+        .restaurant-info {
+            padding: var(--spacing-lg);
+        }
+
+        .restaurant-name {
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-text-dark);
+        }
+
+        .restaurant-meta {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-md);
+            font-size: var(--font-size-sm);
+            color: var(--color-gray-600);
+        }
+
+        .restaurant-meta span {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+
+        .restaurant-category {
+            color: var(--color-primary);
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* ============ TESTIMONIALS SECTION ============ */
+        .testimonials-section {
+            padding: var(--spacing-3xl) var(--spacing-xl);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-2xl);
+        }
+
+        .testimonial-card {
+            background: var(--color-bg-light);
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--color-primary);
+            transition: all var(--transition-normal);
+        }
+
+        .testimonial-card:hover {
+            background: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .testimonial-stars {
+            margin-bottom: var(--spacing-md);
+            font-size: var(--font-size-lg);
+        }
+
+        .testimonial-text {
+            margin-bottom: var(--spacing-lg);
+            font-size: var(--font-size-base);
+            color: var(--color-text-dark);
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--color-text-dark);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+        }
+
+        .author-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* ============ CATEGORIES SECTION ============ */
+        .categories-section {
+            padding: var(--spacing-3xl) var(--spacing-xl);
+            background-color: var(--color-bg-light);
+        }
+
+        .categories-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .category-card {
+            background: white;
+            padding: var(--spacing-xl);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            background: var(--color-primary);
+            color: white;
+        }
+
+        .category-icon {
+            font-size: 48px;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .category-name {
+            font-weight: 600;
+            font-size: var(--font-size-base);
+        }
+
+        
+
+        /* ============ CONTACT FORM SECTION ============ */
+        .contact-section {
+            padding: var(--spacing-3xl) var(--spacing-xl);
+            background: linear-gradient(135deg, var(--color-secondary), #1a5f9f);
+            color: white;
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-title {
+            text-align: center;
+            font-size: var(--font-size-3xl);
+            margin-bottom: var(--spacing-lg);
+            font-weight: 700;
+        }
+
+        .contact-subtitle {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+            opacity: 0.9;
+            font-size: var(--font-size-base);
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+            font-size: var(--font-size-sm);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: var(--spacing-md) var(--spacing-lg);
+            border: none;
+            border-radius: var(--radius-sm);
+            font-family: var(--font-secondary);
+            font-size: var(--font-size-base);
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--color-text-dark);
+            transition: all var(--transition-fast);
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.3);
+            background: white;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--color-gray-300);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: var(--spacing-lg);
+            background-color: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-base);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+        }
+
+        .form-submit:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ============ APP DOWNLOAD SECTION ============ */
+        .app-section {
+            padding: var(--spacing-3xl) var(--spacing-xl);
+            background-color: var(--color-bg-light);
+            text-align: center;
+        }
+
+        .app-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .app-title {
+            font-size: var(--font-size-3xl);
+            font-weight: 700;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .app-description {
+            font-size: var(--font-size-lg);
+            color: var(--color-gray-600);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .app-buttons {
+            display: flex;
+            gap: var(--spacing-lg);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .app-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: white;
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-decoration: none;
+            color: var(--color-text-dark);
+            font-weight: 600;
+        }
+
+        .app-btn:hover {
+            border-color: var(--color-primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .app-icon {
+            font-size: 24px;
+        }
+
+        /* ============ FOOTER ============ */
+        footer {
+            background-color: var(--color-text-dark);
+            color: white;
+            padding: var(--spacing-3xl) var(--spacing-xl);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-2xl);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .footer-section h3 {
+            margin-bottom: var(--spacing-lg);
+            font-size: var(--font-size-lg);
+            font-weight: 700;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+            font-size: var(--font-size-sm);
+        }
+
+        .footer-section a:hover {
+            color: var(--color-primary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: var(--spacing-lg);
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            background: rgba(255, 107, 53, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-primary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        /* ============ PROMO SECTION ============ */
+        .promo-section {
+            padding: var(--spacing-2xl) var(--spacing-xl);
+            max-width: 1200px;
+            margin: 0 auto var(--spacing-3xl);
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, rgba(255,107,53,0.06), rgba(247,184,1,0.04));
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255,107,53,0.06);
+        }
+
+        .promo-text {
+            font-weight: 600;
+            color: var(--color-text-dark);
+        }
+
+        .promo-cta {
+            display: inline-flex;
+            gap: var(--spacing-sm);
+            align-items: center;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--spacing-xl);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: var(--font-size-sm);
+        }
+
+        /* ============ RESPONSIVE DESIGN ============ */
+        @media (max-width: 768px) {
+            html {
+                font-size: 14px;
+            }
+
+            nav {
+                padding: var(--spacing-md) var(--spacing-lg);
+            }
+
+            .nav-links {
+                gap: var(--spacing-lg);
+                font-size: var(--font-size-sm);
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-2xl);
+            }
+
+            .hero-text {
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: var(--font-size-2xl);
+            }
+
+            .hero-image {
+                height: 300px;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-input-group {
+                min-width: 100%;
+            }
+
+            .search-btn {
+                width: 100%;
+            }
+
+            .featured-grid,
+            .restaurant-grid,
+            .testimonials-grid,
+            .pricing-grid,
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .section-title {
+                font-size: var(--font-size-2xl);
+            }
+
+            .contact-container {
+                padding: 0 var(--spacing-lg);
+            }
+
+            .app-buttons {
+                flex-direction: column;
+            }
+
+            .app-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            html {
+                font-size: 13px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: var(--spacing-lg);
+                padding: var(--spacing-md);
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: var(--spacing-md);
+                text-align: center;
+            }
+
+            .nav-cta {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .hero {
+                padding: var(--spacing-2xl) var(--spacing-lg);
+            }
+
+            .hero-text h1 {
+                font-size: var(--font-size-2xl);
+            }
+
+            .hero-text p {
+                font-size: var(--font-size-base);
+            }
+
+            .search-section {
+                margin: -30px var(--spacing-lg) var(--spacing-2xl);
+            }
+
+            .featured-grid {
+                gap: var(--spacing-lg);
+            }
+
+            .section-title {
+                font-size: var(--font-size-xl);
+            }
+
+            .food-card-image {
+                height: 150px;
+                font-size: 60px;
+            }
+
+            .contact-section {
+                padding: var(--spacing-2xl) var(--spacing-lg);
+            }
+
+            .contact-title {
+                font-size: var(--font-size-2xl);
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: var(--spacing-lg);
+            }
+        }
+
+        /* ============ SKIP TO MAIN CONTENT ============ */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--color-primary);
+            color: white;
+            padding: var(--spacing-md);
+            text-decoration: none;
+            z-index: 100;
+            border-radius: var(--radius-sm);
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- HEADER & NAVIGATION -->
+    <header>
+        <nav role="navigation" aria-label="Main navigation">
+            <a href="#" class="logo">
+                <div class="logo-icon">🍕</div>
+                <span>Foodie</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#featured">Featured</a></li>
+                <li><a href="#restaurants">Restaurants</a></li>
+                <li><a href="#categories">Categories</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+            </ul>
+            <div class="nav-cta">
+                <a href="#login" class="btn btn-secondary">Login</a>
+                <a href="#signup" class="btn btn-primary">Sign Up</a>
+                <a href="#cart" aria-label="Cart" class="btn" style="background-color:transparent; border: none; color: var(--color-gray-600); font-size: var(--font-size-lg);">🛒</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Delicious food, delivered to you</h1>
+                    <p>Order from your favorite restaurants and get your meal delivered fast, fresh, and hot. Discover the best food in your city with Foodie!</p>
+                    <button class="btn btn-primary btn-lg">Order Now</button>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80" alt="Delicious food on a plate">
+                </div>
+            </div>
+        </section>
+
+        <!-- PROMO OFFERS -->
+        <section class="promo-section">
+            <div class="promo-text">🎉 Get 30% OFF on your first order! 🚚 Free delivery on orders above ₹999 — Use code <strong>FIRST30</strong></div>
+            <div class="promo-cta">
+                <button class="btn btn-primary">Order Now</button>
+                <a href="#offers" style="text-decoration:none; color:var(--color-primary); font-weight:600;">See Offers</a>
+            </div>
+        </section>
+
+        <!-- SEARCH SECTION -->
+        <section class="search-section">
+            <div class="search-box">
+                <div class="search-input-group">
+                    <span>📍</span>
+                    <input type="text" placeholder="Enter your address">
+                </div>
+                <div class="search-input-group">
+                    <span>🔍</span>
+                    <input type="text" placeholder="What are you craving?">
+                </div>
+                <button class="search-btn">Search</button>
+            </div>
+        </section>
+
+        <!-- FEATURED ITEMS SECTION -->
+        <section class="featured-section" id="featured">
+            <h2 class="section-title">Featured Dishes</h2>
+            <p class="section-subtitle">Try these popular and highly-rated dishes from top restaurants</p>
+            <div class="featured-grid">
+                <div class="food-card">
+                    <div class="food-card-image">
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" alt="Gourmet Burger">
+                        <span class="food-badge">-20%</span>
+                    </div>
+                    <div class="food-card-content">
+                        <h3 class="food-name">Gourmet Burger</h3>
+                        <p class="food-description">Premium beef patty with fresh toppings</p>
+                        <div class="food-rating">
+                            <span class="star">⭐⭐⭐⭐⭐</span>
+                            <span>(245)</span>
+                        </div>
+                        <div class="food-footer">
+                            <span class="food-price">₹499</span>
+                            <button class="add-to-cart-btn" aria-label="Add Gourmet Burger to cart">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-card">
+                    <div class="food-card-image">
+                        <img src="https://images.unsplash.com/photo-1542281286-9e0a16bb7366?auto=format&fit=crop&w=800&q=80" alt="Margherita Pizza">
+                        <span class="food-badge">Popular</span>
+                    </div>
+                    <div class="food-card-content">
+                        <h3 class="food-name">Margherita Pizza</h3>
+                        <p class="food-description">Classic Italian pizza with basil and mozzarella</p>
+                        <div class="food-rating">
+                            <span class="star">⭐⭐⭐⭐⭐</span>
+                            <span>(328)</span>
+                        </div>
+                        <div class="food-footer">
+                            <span class="food-price">₹599</span>
+                            <button class="add-to-cart-btn" aria-label="Add Margherita Pizza to cart">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-card">
+                    <div class="food-card-image">
+                        <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?auto=format&fit=crop&w=800&q=80" alt="Spicy Ramen">
+                        <span class="food-badge">New</span>
+                    </div>
+                    <div class="food-card-content">
+                        <h3 class="food-name">Spicy Ramen</h3>
+                        <p class="food-description">Authentic Japanese noodles with rich broth</p>
+                        <div class="food-rating">
+                            <span class="star">⭐⭐⭐⭐⭐</span>
+                            <span>(156)</span>
+                        </div>
+                        <div class="food-footer">
+                            <span class="food-price">₹449</span>
+                            <button class="add-to-cart-btn" aria-label="Add Spicy Ramen to cart">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-card">
+                    <div class="food-card-image">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80" alt="Garden Salad">
+                        <span class="food-badge">Healthy</span>
+                    </div>
+                    <div class="food-card-content">
+                        <h3 class="food-name">Garden Salad</h3>
+                        <p class="food-description">Fresh organic vegetables with vinaigrette</p>
+                        <div class="food-rating">
+                            <span class="star">⭐⭐⭐⭐</span>
+                            <span>(189)</span>
+                        </div>
+                        <div class="food-footer">
+                            <span class="food-price">₹349</span>
+                            <button class="add-to-cart-btn" aria-label="Add Garden Salad to cart">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-card">
+                    <div class="food-card-image">
+                        <img src="https://images.unsplash.com/photo-1546069901-3b1b797e2d32?auto=format&fit=crop&w=800&q=80" alt="Chocolate Cake">
+                        <span class="food-badge">Dessert</span>
+                    </div>
+                    <div class="food-card-content">
+                        <h3 class="food-name">Chocolate Cake</h3>
+                        <p class="food-description">Rich double chocolate decadence</p>
+                        <div class="food-rating">
+                            <span class="star">⭐⭐⭐⭐⭐</span>
+                            <span>(412)</span>
+                        </div>
+                        <div class="food-footer">
+                            <span class="food-price">₹299</span>
+                            <button class="add-to-cart-btn" aria-label="Add Chocolate Cake to cart">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-card">
+                    <div class="food-card-image">
+                        <img src="https://images.unsplash.com/photo-1546554137-f86b9593a222?auto=format&fit=crop&w=800&q=80" alt="Sushi Platter">
+                        <span class="food-badge">Premium</span>
+                    </div>
+                    <div class="food-card-content">
+                        <h3 class="food-name">Sushi Platter</h3>
+                        <p class="food-description">Assorted fresh sushi with wasabi and ginger</p>
+                        <div class="food-rating">
+                            <span class="star">⭐⭐⭐⭐⭐</span>
+                            <span>(267)</span>
+                        </div>
+                        <div class="food-footer">
+                            <span class="food-price">₹799</span>
+                            <button class="add-to-cart-btn" aria-label="Add Sushi Platter to cart">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATEGORIES SECTION -->
+        <section class="categories-section" id="categories">
+            <div class="categories-container">
+                <h2 class="section-title">Browse by Category</h2>
+                <p class="section-subtitle">Find exactly what you're craving</p>
+                <div class="categories-grid">
+                    <div class="category-card">
+                        <div class="category-icon"><img src="https://img.icons8.com/color/96/000000/hamburger.png" alt="Burgers"></div>
+                        <div class="category-name">Burgers</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon"><img src="https://img.icons8.com/color/96/000000/pizza.png" alt="Pizza"></div>
+                        <div class="category-name">Pizza</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon"><img src="https://img.icons8.com/color/96/000000/noodles.png" alt="Noodles"></div>
+                        <div class="category-name">Noodles</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon"><img src="https://img.icons8.com/color/96/000000/indian-food.png" alt="Indian"></div>
+                        <div class="category-name">Indian</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon"><img src="https://img.icons8.com/color/96/000000/sushi.png" alt="Asian"></div>
+                        <div class="category-name">Asian</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon"><img src="https://img.icons8.com/color/96/000000/salad.png" alt="Healthy"></div>
+                        <div class="category-name">Healthy</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon"><img src="https://img.icons8.com/color/96/000000/cupcake.png" alt="Desserts"></div>
+                        <div class="category-name">Desserts</div>
+                    </div>
+                    <div class="category-card">
+                        <div class="category-icon"><img src="https://img.icons8.com/color/96/000000/coffee-cup--v1.png" alt="Beverages"></div>
+                        <div class="category-name">Beverages</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RESTAURANTS SECTION -->
+        <section class="restaurants-section" id="restaurants">
+            <div class="restaurants-container">
+                <h2 class="section-title">Partner Restaurants</h2>
+                <p class="section-subtitle">Discover top-rated restaurants in your area</p>
+                <div class="restaurant-grid">
+                    <div class="restaurant-card">
+                        <div class="restaurant-header">
+                                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Gourmet Haven">
+                                <span class="restaurant-badge">Open</span>
+                            </div>
+                        <div class="restaurant-info">
+                            <h3 class="restaurant-name">Gourmet Haven</h3>
+                            <div class="restaurant-category">Fine Dining</div>
+                            <div class="restaurant-meta">
+                                <span>⭐ 4.8 (523 reviews)</span>
+                            </div>
+                            <div class="restaurant-meta">
+                                <span>🕐 30-45 min</span>
+                                <span>📦 Free delivery</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="restaurant-card">
+                        <div class="restaurant-header">
+                            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=80" alt="Burger Hub">
+                            <span class="restaurant-badge">Open</span>
+                        </div>
+                        <div class="restaurant-info">
+                            <h3 class="restaurant-name">Burger Hub</h3>
+                            <div class="restaurant-category">Fast Food</div>
+                            <div class="restaurant-meta">
+                                <span>⭐ 4.6 (418 reviews)</span>
+                            </div>
+                            <div class="restaurant-meta">
+                                <span>🕐 15-25 min</span>
+                                <span>📦 ₹40 delivery</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="restaurant-card">
+                        <div class="restaurant-header">
+                            <img src="https://images.unsplash.com/photo-1541542684-9f54a75f3c0a?auto=format&fit=crop&w=1200&q=80" alt="Noodle Express">
+                            <span class="restaurant-badge">Open</span>
+                        </div>
+                        <div class="restaurant-info">
+                            <h3 class="restaurant-name">Noodle Express</h3>
+                            <div class="restaurant-category">Asian Cuisine</div>
+                            <div class="restaurant-meta">
+                                <span>⭐ 4.7 (312 reviews)</span>
+                            </div>
+                            <div class="restaurant-meta">
+                                <span>🕐 20-30 min</span>
+                                <span>📦 Free delivery</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="restaurant-card">
+                        <div class="restaurant-header">
+                            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80" alt="Spice Route">
+                            <span class="restaurant-badge">Open</span>
+                        </div>
+                        <div class="restaurant-info">
+                            <h3 class="restaurant-name">Spice Route</h3>
+                            <div class="restaurant-category">Indian</div>
+                            <div class="restaurant-meta">
+                                <span>⭐ 4.9 (647 reviews)</span>
+                            </div>
+                            <div class="restaurant-meta">
+                                <span>🕐 30-40 min</span>
+                                <span>📦 Free delivery</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="restaurant-card">
+                        <div class="restaurant-header">
+                            <img src="https://images.unsplash.com/photo-1548365328-2f3f9f0bb692?auto=format&fit=crop&w=1200&q=80" alt="Pizza Paradise">
+                            <span class="restaurant-badge">Open</span>
+                        </div>
+                        <div class="restaurant-info">
+                            <h3 class="restaurant-name">Pizza Paradise</h3>
+                            <div class="restaurant-category">Italian</div>
+                            <div class="restaurant-meta">
+                                <span>⭐ 4.5 (287 reviews)</span>
+                            </div>
+                            <div class="restaurant-meta">
+                                <span>🕐 25-35 min</span>
+                                <span>📦 ₹30 delivery</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="restaurant-card">
+                        <div class="restaurant-header">
+                            <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=1200&q=80" alt="Healthy Bites">
+                            <span class="restaurant-badge">Open</span>
+                        </div>
+                        <div class="restaurant-info">
+                            <h3 class="restaurant-name">Healthy Bites</h3>
+                            <div class="restaurant-category">Health Food</div>
+                            <div class="restaurant-meta">
+                                <span>⭐ 4.8 (534 reviews)</span>
+                            </div>
+                            <div class="restaurant-meta">
+                                <span>🕐 20-25 min</span>
+                                <span>📦 Free delivery</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED RESTAURANTS (NEW) -->
+        <section class="featured-section" id="featured-restaurants" style="padding-top: 0;">
+            <h2 class="section-title">Featured Restaurants</h2>
+            <p class="section-subtitle">Discover top restaurants handpicked by Foodie</p>
+            <div class="featured-grid">
+                <div class="food-card">
+                    <div class="food-card-image">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Pizza Palace">
+                        <span class="food-badge">Open</span>
+                    </div>
+                    <div class="food-card-content">
+                        <h3 class="food-name">Pizza Palace</h3>
+                        <p class="food-description">Italian • Pizza • ★ 4.8</p>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-card-image">
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80" alt="Burger Hub">
+                        <span class="food-badge">Open</span>
+                    </div>
+                    <div class="food-card-content">
+                        <h3 class="food-name">Burger Hub</h3>
+                        <p class="food-description">Fast Food • Burgers • ★ 4.6</p>
+                    </div>
+                </div>
+                <div class="food-card">
+                    <div class="food-card-image">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="Sushi World">
+                        <span class="food-badge">Open</span>
+                    </div>
+                    <div class="food-card-content">
+                        <h3 class="food-name">Sushi World</h3>
+                        <p class="food-description">Japanese • Sushi • ★ 4.7</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS SECTION -->
+        <section class="testimonials-section" id="testimonials">
+            <h2 class="section-title">What Our Customers Say</h2>
+            <p class="section-subtitle">Real reviews from real customers</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Foodie makes ordering food so easy and quick! The delivery is always on time and the food is hot."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">R</div>
+                        <span>Rajesh Kumar</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"Great selection of restaurants and amazing offers. Highly recommend to all food lovers!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">P</div>
+                        <span>Priya Sharma</span>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"The app is super user-friendly and the customer support is fantastic. Love Foodie!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <span>Arjun Patel</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+
+        <!-- CONTACT SECTION -->
+        <section class="contact-section" id="contact">
+            <div class="contact-container">
+                <h2 class="contact-title">Get in Touch</h2>
+                <p class="contact-subtitle">Have questions? We'd love to hear from you. Send us a message!</p>
+                <form aria-label="Contact form">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" id="name" class="form-input" placeholder="Your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject" class="form-label">Subject</label>
+                        <input type="text" id="subject" class="form-input" placeholder="What's this about?">
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea id="message" class="form-textarea" placeholder="Tell us more..." required></textarea>
+                    </div>
+                    <button type="submit" class="form-submit">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- APP DOWNLOAD SECTION -->
+        <section class="app-section">
+            <div class="app-container">
+                <h2 class="app-title">Download Our App</h2>
+                <p class="app-description">Order food on the go! Download our app for the best experience and exclusive app-only deals.</p>
+                <div class="app-buttons">
+                    <a href="#" class="app-btn">
+                        <span class="app-icon">🍎</span>
+                        <span>Download on App Store</span>
+                    </a>
+                    <a href="#" class="app-btn">
+                        <span class="app-icon">🤖</span>
+                        <span>Get it on Google Play</span>
+                    </a>
+                </div>
+                <div style="margin-top: var(--spacing-lg); text-align:center;">
+                    <img src="https://img.icons8.com/ios-filled/100/ff4d4f/iphone.png" alt="App preview" style="width:84px; height:auto;">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>About Foodie</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>For Partners</h3>
+                <ul>
+                    <li><a href="#">Partner with Us</a></li>
+                    <li><a href="#">Restaurant Login</a></li>
+                    <li><a href="#">Delivery Partner</a></li>
+                    <li><a href="#">Merchant Support</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Customer Care</h3>
+                <ul>
+                    <li><a href="#">Help & Support</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Feedback</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Connect With Us</h3>
+                <div class="social-links">
+                    <a href="#" class="social-icon" aria-label="Facebook">f</a>
+                    <a href="#" class="social-icon" aria-label="Twitter">𝕏</a>
+                    <a href="#" class="social-icon" aria-label="Instagram">📷</a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn">in</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Cities Served</h3>
+                <ul>
+                    <li>New York</li>
+                    <li>Los Angeles</li>
+                    <li>Chicago</li>
+                    <li>Houston</li>
+                    <li>Miami</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Foodie. All rights reserved. | <a href="#" style="color: inherit;">Privacy Policy</a> | <a href="#" style="color: inherit;">Terms of Service</a></p>
+        </div>
+    </footer>
+</body>
+</html>
